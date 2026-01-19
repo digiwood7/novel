@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovelPia Ranking Data</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+
+        thead {
+            background: #2c3e50;
+            color: white;
+            sticky: top;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #34495e;
+            min-width: 120px;
+        }
+
+        th:first-child {
+            min-width: 300px;
+            position: sticky;
+            left: 0;
+            background: #2c3e50;
+            z-index: 10;
+        }
+
+        td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+            background: white;
+        }
+
+        td:first-child {
+            text-align: left;
+            background: #f9f9f9;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            font-weight: 500;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        tbody tr:nth-child(odd) td {
+            background: #ffffff;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f9f9f9;
+        }
+
+        tbody tr:nth-child(even) td:first-child {
+            background: #f0f0f0;
+        }
+
+        tbody tr:hover td {
+            background: #fff3cd;
+        }
+
+        tbody tr:hover td:first-child {
+            background: #ffe8a6;
+        }
+
+        .novel-cell {
+            word-break: break-word;
+        }
+
+        .novel-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .novel-id {
+            font-size: 0.8em;
+            color: #999;
+        }
+
+        .date-header {
+            writing-mode: horizontal-tb;
+            white-space: normal;
+        }
+
+        .view-count {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .rank-info {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .stats-info {
+            margin-top: 30px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .stats-info strong {
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 0.8em;
+            }
+
+            th:first-child {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>NovelPia Ranking Data</h1>
+            <p>작품별 조회수 추이 (조회수 기준 내림차순)</p>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>작품명 (ID)</th>
+                        <th class='date-header'>2026-01-19</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 천재 마법사로 살아남기</div>
+                                <div class="novel-id">ID: 402742</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">1.4K</div>
+                            <div class="rank-info">#1</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 금태양 남부제독이 되었다</div>
+                                <div class="novel-id">ID: 403821</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">966</div>
+                            <div class="rank-info">#2</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 흑기사가 되었다</div>
+                                <div class="novel-id">ID: 402868</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">779</div>
+                            <div class="rank-info">#3</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">확률조작으로 1000억을 벌었다</div>
+                                <div class="novel-id">ID: 402995</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">520</div>
+                            <div class="rank-info">#4</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">전쟁영웅은 아카데미 교수가 되었다</div>
+                                <div class="novel-id">ID: 400371</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">492</div>
+                            <div class="rank-info">#5</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">딸깍시대에 만능 제작자</div>
+                                <div class="novel-id">ID: 403522</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">473</div>
+                            <div class="rank-info">#6</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판에서 탈주해 전쟁 영웅이 되었다</div>
+                                <div class="novel-id">ID: 404153</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">381</div>
+                            <div class="rank-info">#7</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 나 혼자만 다크 판타지</div>
+                                <div class="novel-id">ID: 404266</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">367</div>
+                            <div class="rank-info">#8</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 폭군의 막둥이가 되었다</div>
+                                <div class="novel-id">ID: 404251</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">361</div>
+                            <div class="rank-info">#9</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">팔았던 노예가 거물이 돼서 돌아왔다</div>
+                                <div class="novel-id">ID: 404781</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">353</div>
+                            <div class="rank-info">#10</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">금태양(女)이 다 따먹음</div>
+                                <div class="novel-id">ID: 402775</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">281</div>
+                            <div class="rank-info">#11</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">가면 쓴 흑막으로 착각당한다</div>
+                                <div class="novel-id">ID: 404285</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">260</div>
+                            <div class="rank-info">#12</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">저주 풀고 존잘 천재 되버림</div>
+                                <div class="novel-id">ID: 402893</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">226</div>
+                            <div class="rank-info">#13</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">전쟁영웅은 조용히 살고 싶다</div>
+                                <div class="novel-id">ID: 404759</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">212</div>
+                            <div class="rank-info">#14</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">전쟁영웅은 아카데미에서 꿀 빨고 싶다</div>
+                                <div class="novel-id">ID: 404107</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">201</div>
+                            <div class="rank-info">#15</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">귀환된 요정왕은 그저 즐겁고싶다</div>
+                                <div class="novel-id">ID: 404773</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">200</div>
+                            <div class="rank-info">#16</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아카데미의 발도 천재</div>
+                                <div class="novel-id">ID: 404343</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">189</div>
+                            <div class="rank-info">#17</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">버튜버인 소꿉친구가 나를 너무 좋아한다.</div>
+                                <div class="novel-id">ID: 399678</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">171</div>
+                            <div class="rank-info">#18</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 나태 황자가 되었다</div>
+                                <div class="novel-id">ID: 377053</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">169</div>
+                            <div class="rank-info">#19</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">용의 신부로 바쳐지고 말았다</div>
+                                <div class="novel-id">ID: 403463</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">168</div>
+                            <div class="rank-info">#20</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">최면 아가씨의 시녀가 되었다</div>
+                                <div class="novel-id">ID: 403594</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">167</div>
+                            <div class="rank-info">#21</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">호감도 역전 세계에 빙의당했다</div>
+                                <div class="novel-id">ID: 404526</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">157</div>
+                            <div class="rank-info">#22</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">야겜인 줄 알았는데 다크판타지였다</div>
+                                <div class="novel-id">ID: 405256</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">157</div>
+                            <div class="rank-info">#23</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">절대 암타 안하는 마녀군</div>
+                                <div class="novel-id">ID: 405002</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">137</div>
+                            <div class="rank-info">#24</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">마족인데 신성력이 너무 강함</div>
+                                <div class="novel-id">ID: 405142</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">124</div>
+                            <div class="rank-info">#25</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">떨어진 마법소녀를 위한 커튼콜</div>
+                                <div class="novel-id">ID: 401874</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">122</div>
+                            <div class="rank-info">#26</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 악녀의 회귀를 빼앗았다</div>
+                                <div class="novel-id">ID: 404259</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">121</div>
+                            <div class="rank-info">#27</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">성녀님 제발 힐 좀 주세요!</div>
+                                <div class="novel-id">ID: 404333</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">116</div>
+                            <div class="rank-info">#28</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">악녀누나가 집착한다</div>
+                                <div class="novel-id">ID: 403898</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">113</div>
+                            <div class="rank-info">#29</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">이런 지성인 엘프는 처음 본다고요?</div>
+                                <div class="novel-id">ID: 403031</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">111</div>
+                            <div class="rank-info">#30</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판에 현대 음악을 풀었다</div>
+                                <div class="novel-id">ID: 403027</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">109</div>
+                            <div class="rank-info">#31</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">가짜 교황인데 신들이 후원을 멈추지 않음</div>
+                                <div class="novel-id">ID: 403175</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">109</div>
+                            <div class="rank-info">#32</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">전 여친이 알고보니 암흑가 보스</div>
+                                <div class="novel-id">ID: 403272</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">109</div>
+                            <div class="rank-info">#33</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">999회차 미친 용사가 나를 신앙하기 시작했다.</div>
+                                <div class="novel-id">ID: 404658</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">106</div>
+                            <div class="rank-info">#34</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">드라고뉴트의 꼬리는 무적입니다</div>
+                                <div class="novel-id">ID: 404955</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">105</div>
+                            <div class="rank-info">#35</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">괴이관리국 갤러리의 경이로운 뉴비</div>
+                                <div class="novel-id">ID: 401645</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">102</div>
+                            <div class="rank-info">#36</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">호감고닉 쉬었음청년은 TS 미소녀입니다.</div>
+                                <div class="novel-id">ID: 403860</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">101</div>
+                            <div class="rank-info">#37</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">먹버당한 아내들이 날 조지러왔다</div>
+                                <div class="novel-id">ID: 404752</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">97</div>
+                            <div class="rank-info">#38</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">백합 합법 세계에서 양아치가 되기로 했다</div>
+                                <div class="novel-id">ID: 404860</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">92</div>
+                            <div class="rank-info">#39</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 성녀가 타락했다</div>
+                                <div class="novel-id">ID: 402800</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">80</div>
+                            <div class="rank-info">#40</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">나를 추방한 제자들이 집착해온다</div>
+                                <div class="novel-id">ID: 404691</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">78</div>
+                            <div class="rank-info">#41</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">최강 빌런을 구원했더니 집착당한다</div>
+                                <div class="novel-id">ID: 404984</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">77</div>
+                            <div class="rank-info">#42</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">[삼국지] 원소가 여자임</div>
+                                <div class="novel-id">ID: 403964</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">68</div>
+                            <div class="rank-info">#43</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아카데미 회귀하는 히로인이 되었다</div>
+                                <div class="novel-id">ID: 404997</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">67</div>
+                            <div class="rank-info">#44</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">메인 빌런의 여스승?님</div>
+                                <div class="novel-id">ID: 96286</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">65</div>
+                            <div class="rank-info">#45</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">금태양은 로판이 싫다</div>
+                                <div class="novel-id">ID: 404254</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">64</div>
+                            <div class="rank-info">#46</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아포칼립스 건물주가 되었다</div>
+                                <div class="novel-id">ID: 351755</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">61</div>
+                            <div class="rank-info">#47</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">왠지 모르겠는데 집착당한다.</div>
+                                <div class="novel-id">ID: 404871</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">55</div>
+                            <div class="rank-info">#48</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">환생자에게는 미학이 필요해</div>
+                                <div class="novel-id">ID: 404614</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">54</div>
+                            <div class="rank-info">#49</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">외신의 딸이 되어 교주생활!</div>
+                                <div class="novel-id">ID: 405193</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">53</div>
+                            <div class="rank-info">#50</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">얀데레에게서 살아남는 방법</div>
+                                <div class="novel-id">ID: 403433</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">51</div>
+                            <div class="rank-info">#51</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">종말의 용이 되었다</div>
+                                <div class="novel-id">ID: 404050</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">51</div>
+                            <div class="rank-info">#52</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">여자라서 택배 상하차 못하고 2만원 받고 듀오 해드립니다.</div>
+                                <div class="novel-id">ID: 403380</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">51</div>
+                            <div class="rank-info">#53</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">괴담 팔았더니 괴담의 왕으로 착각당했다</div>
+                                <div class="novel-id">ID: 403692</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">51</div>
+                            <div class="rank-info">#54</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">멸망한 대한민국의 갤주가 되었다</div>
+                                <div class="novel-id">ID: 402883</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">49</div>
+                            <div class="rank-info">#55</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">어린 흑막들의 수장이 되어버렸다</div>
+                                <div class="novel-id">ID: 404886</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">48</div>
+                            <div class="rank-info">#56</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">선협에서 드래곤 하트를 얻었다</div>
+                                <div class="novel-id">ID: 404969</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">47</div>
+                            <div class="rank-info">#57</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">연중소설 속 히어로</div>
+                                <div class="novel-id">ID: 404720</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">46</div>
+                            <div class="rank-info">#58</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아이돌과 지하 4층에 조난당해버렸다</div>
+                                <div class="novel-id">ID: 404217</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">46</div>
+                            <div class="rank-info">#59</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 흑막 과학자가 되었다</div>
+                                <div class="novel-id">ID: 402729</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">44</div>
+                            <div class="rank-info">#60</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">소환사 증강 먹고 탑 오름</div>
+                                <div class="novel-id">ID: 403712</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">43</div>
+                            <div class="rank-info">#61</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">변신하는 히로인이 되었다.</div>
+                                <div class="novel-id">ID: 404776</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">42</div>
+                            <div class="rank-info">#62</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">나를 너무너무 사랑하는 회귀자</div>
+                                <div class="novel-id">ID: 404810</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">42</div>
+                            <div class="rank-info">#63</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">나를 죽인 히로인들이 나에게 몸을 팔러 왔다</div>
+                                <div class="novel-id">ID: 404906</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">42</div>
+                            <div class="rank-info">#64</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">[블루아카이브X델타포스] 우리는 키보토스의 수호자이자 절대적인 심판관이다.</div>
+                                <div class="novel-id">ID: 404196</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">40</div>
+                            <div class="rank-info">#65</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">인기녀들의 부캐를 알게 되었다</div>
+                                <div class="novel-id">ID: 402355</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">40</div>
+                            <div class="rank-info">#66</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">멘헤라만 꼬신 적 없다고</div>
+                                <div class="novel-id">ID: 404559</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">40</div>
+                            <div class="rank-info">#67</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">살리기 위해 버린 히로인들이 집착한다</div>
+                                <div class="novel-id">ID: 404983</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">39</div>
+                            <div class="rank-info">#68</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">귀국해야 하는데 TS됐다</div>
+                                <div class="novel-id">ID: 403626</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">39</div>
+                            <div class="rank-info">#69</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">남녀역전 세계에서 남고딩으로 살아남는 법</div>
+                                <div class="novel-id">ID: 404482</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">38</div>
+                            <div class="rank-info">#70</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">쌀먹하는 축구천재</div>
+                                <div class="novel-id">ID: 403502</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">38</div>
+                            <div class="rank-info">#71</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">삼국지를 피해서 고구려로 시집갑니다</div>
+                                <div class="novel-id">ID: 404023</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">37</div>
+                            <div class="rank-info">#72</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 천재 빌런 마법사가 되었다</div>
+                                <div class="novel-id">ID: 403434</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">36</div>
+                            <div class="rank-info">#73</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">초딩이 소설을 너무 잘 씀</div>
+                                <div class="novel-id">ID: 401063</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">36</div>
+                            <div class="rank-info">#74</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아카데미 최강자들이 집착한다</div>
+                                <div class="novel-id">ID: 405252</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">35</div>
+                            <div class="rank-info">#75</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">성위가 되었더니, 로판이었다</div>
+                                <div class="novel-id">ID: 404219</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">34</div>
+                            <div class="rank-info">#76</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">제군들? 나는 해피엔드가 좋다(승리의 여신 니케)</div>
+                                <div class="novel-id">ID: 403117</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">34</div>
+                            <div class="rank-info">#77</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">남자인데, 버튜버 1황입니다</div>
+                                <div class="novel-id">ID: 400259</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">33</div>
+                            <div class="rank-info">#78</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">풀어준 노예가 다시 돌아왔다</div>
+                                <div class="novel-id">ID: 405284</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">33</div>
+                            <div class="rank-info">#79</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">솔플하는 짜리몽땅 서포터님</div>
+                                <div class="novel-id">ID: 404834</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">31</div>
+                            <div class="rank-info">#80</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">아카데미 병약 주술교수</div>
+                                <div class="novel-id">ID: 405361</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">30</div>
+                            <div class="rank-info">#81</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">마술 동아리의 9서클 대마법사 후배</div>
+                                <div class="novel-id">ID: 404314</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">30</div>
+                            <div class="rank-info">#82</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">인간들이 숭배하는 S급 괴이가 되었다</div>
+                                <div class="novel-id">ID: 404430</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">29</div>
+                            <div class="rank-info">#83</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">분탕 빌런의 마법소녀가 되었다</div>
+                                <div class="novel-id">ID: 403582</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">29</div>
+                            <div class="rank-info">#84</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">마왕은 쉬고싶어</div>
+                                <div class="novel-id">ID: 403642</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">28</div>
+                            <div class="rank-info">#85</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">S급 여친과 사귀면 생기는 일</div>
+                                <div class="novel-id">ID: 403891</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">28</div>
+                            <div class="rank-info">#86</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">이세계에서 편하게 살고싶다</div>
+                                <div class="novel-id">ID: 404677</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">28</div>
+                            <div class="rank-info">#87</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">만력제는 제국을 부수기로 했다</div>
+                                <div class="novel-id">ID: 403317</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">27</div>
+                            <div class="rank-info">#88</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">1970 대한민국에서 체스기사로 살아남기</div>
+                                <div class="novel-id">ID: 403605</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">27</div>
+                            <div class="rank-info">#89</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">몰락한 천마는 히로인들에게 집착당한다</div>
+                                <div class="novel-id">ID: 404308</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">27</div>
+                            <div class="rank-info">#90</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판을 다크판타지로 착각했다</div>
+                                <div class="novel-id">ID: 405192</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">27</div>
+                            <div class="rank-info">#91</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">[블루아카이브]정의로운 동거생활</div>
+                                <div class="novel-id">ID: 403889</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">26</div>
+                            <div class="rank-info">#92</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">라이벌의 메이드가 되었다.</div>
+                                <div class="novel-id">ID: 403623</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">25</div>
+                            <div class="rank-info">#93</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">인류멸망급 마법소녀가 되었다</div>
+                                <div class="novel-id">ID: 405382</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">25</div>
+                            <div class="rank-info">#94</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속, 최흉 헌터짱이 되다.</div>
+                                <div class="novel-id">ID: 372753</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">25</div>
+                            <div class="rank-info">#95</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">천재 검사인데 시한부</div>
+                                <div class="novel-id">ID: 402813</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">25</div>
+                            <div class="rank-info">#96</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">만년 외문제자의 눈에 상태창이 보임</div>
+                                <div class="novel-id">ID: 403120</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">25</div>
+                            <div class="rank-info">#97</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판의 집착광공이 되었다</div>
+                                <div class="novel-id">ID: 404597</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">24</div>
+                            <div class="rank-info">#98</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">로판 속 영애를 노예로 사버렸다</div>
+                                <div class="novel-id">ID: 405312</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">24</div>
+                            <div class="rank-info">#99</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="novel-cell">
+                                <div class="novel-title">해결사들이 집착하는 선비 컨셉충이 되었다.</div>
+                                <div class="novel-id">ID: 405030</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="view-count">24</div>
+                            <div class="rank-info">#100</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="stats-info">
+            <p><strong>총 추적 작품:</strong> 100 개</p>
+            <p><strong>추적 기간:</strong> 2026-01-19 ~ 2026-01-19</p>
+            <p><strong>추적 일수:</strong> 1 일</p>
+        </div>
+    </div>
+</body>
+</html>
